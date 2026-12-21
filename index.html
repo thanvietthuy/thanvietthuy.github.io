@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Than Thi Viet Thuy | Data analyst</title>
+<meta name="description" content="Portfolio of Than Thi Viet Thuy, data analyst working with Power BI, DAX and Excel.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a href="index.html"><b>Than Thi Viet Thuy</b></a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <div>
+      <h1>Than Thi Viet Thuy</h1>
+      <p class="lead">Data analyst. I build Power BI reports that show what a total is hiding.</p>
+      <div class="actions">
+        <a class="button" href="sales-analytics.html">See the sales dashboard</a>
+        <a href="https://github.com/thanvietthuy">GitHub profile</a>
+      </div>
+    </div>
+
+    <div class="chart">
+      <h2>Revenue barely moved in March 2026. Its parts did.</h2>
+      <p>Change from February, in millions of dong. Choose a breakdown.</p>
+      <div class="switch" role="group" aria-label="Breakdown"></div>
+      <ul class="bars" aria-live="polite"></ul>
+      <p class="total"><span>Total revenue</span><span>&minus;90.3M (&minus;0.8%)</span></p>
+    </div>
+  </div>
+
+  <section id="projects" class="tint">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <!-- Pour ajouter un projet : copiez tout le bloc <article> ci-dessous et changez l'image, les textes et le lien. -->
+      <article class="feature">
+        <a href="sales-analytics.html"><img class="shot" src="images/01-overview.png" width="1480" height="832" alt="Overview page of the sales dashboard, with revenue, cost, profit, regions and monthly trend"></a>
+        <div>
+          <h3>Sales analytics dashboard</h3>
+          <p>A four-page Power BI report on 5,000 orders from an electronics retailer. It follows revenue, profit, best sellers and service quality across 5 stores and 5 sales channels.</p>
+          <a href="sales-analytics.html">Read the project</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Skill</th><th scope="col">How I used it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Power BI</th><td>Four linked report pages with filters, KPI cards, buttons that switch views, and expandable tables</td></tr>
+          <tr><th scope="row">DAX</th><td>Month-over-month, year-over-year and year-to-date comparisons for each main KPI</td></tr>
+          <tr><th scope="row">Data modelling</th><td>A star schema with one sales table and five dimension tables</td></tr>
+          <tr><th scope="row">Excel</th><td>Source data for the report</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <ul>
+        <!-- Remplacez les adresses, puis retirez les signes de commentaire autour des deux lignes :
+        <li>Email: <a href="mailto:VOTRE@EMAIL.com">VOTRE@EMAIL.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/VOTRE-PROFIL">Than Thi Viet Thuy</a></li>
+        -->
+        <li>GitHub: <a href="https://github.com/thanvietthuy">thanvietthuy</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="wrap">© 2026 Than Thi Viet Thuy</footer>
+
+<script>
+const DATA={
+ Region:[["Central",656.8],["North",482.4],["South",-1229.5]],
+ Channel:[["Shopee",444.4],["Tiki",280.9],["Website",-107.5],["Offline store",-187.5],["Lazada",-520.6]],
+ Store:[["Q1 Store",156],["Online Hub",102.6],["Thu Duc Store",-91.8],["HN Center",-100.6],["Da Nang Store",-156.5]],
+ Product:[["iPad Air",612],["iPhone 15",594],["AirPods Pro",-33],["Keyboard",-37.5],["27\" monitor",-86.8],["Dell Inspiron",-152],["Galaxy S24",-378],["MacBook Air M3",-609]]
+};
+const sw=document.querySelector(".switch"),bars=document.querySelector(".bars");
+const fmt=v=>(v>0?"+":"\u2212")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:1})+"M";
+function show(key){
+  const rows=DATA[key],max=Math.max(...rows.map(r=>Math.abs(r[1])));
+  bars.innerHTML=rows.map(([n,v])=>{
+    const w=Math.abs(v)/max*50;
+    const pos=v>0?`left:50%;right:${50-w}%`:`left:${50-w}%;right:50%`;
+    return `<li><span>${n}</span><span class="track"><span class="bar${v<0?" down":""}" style="${pos}"></span></span><span class="value">${fmt(v)}</span></li>`;
+  }).join("");
+  sw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===key));
+}
+Object.keys(DATA).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>show(k);sw.append(b)});
+show("Region");
+</script>
+</body>
+</html>
