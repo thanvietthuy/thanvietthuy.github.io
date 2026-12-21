@@ -88,3 +88,16 @@ pre{margin:1rem 0 0;padding:1.2rem 1.4rem;background:var(--ink);color:#fff;overf
 @media (max-width:480px){.bars li{grid-template-columns:6.6rem minmax(0,1fr) 4.4rem;font-size:.85rem;gap:.5rem}}
 @media (prefers-reduced-motion:no-preference){.bar{transition:left .35s ease,right .35s ease}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* projet Volta */
+.feature+.feature{margin-top:clamp(2.5rem,6vw,4.5rem)}
+.note{margin-top:1.4rem;color:var(--muted)}
+.after{margin-top:1.2rem}
+.key{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.95rem}
+.key i{display:inline-block;width:.9rem;height:.9rem;margin-right:.5rem;vertical-align:-.1em}
+.k1,.p1::before{background:#c9a3da}.k2,.p2::before{background:var(--plum)}
+.pairs{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:1.3rem;font-variant-numeric:tabular-nums}
+.pairs b{display:block;font-weight:600;margin-bottom:.3rem}
+.pairs span{display:flex;align-items:center;gap:.6rem;height:1.6rem}
+.pairs span::before{content:"";height:1.25rem;width:calc(var(--w) * 2.1%)}
+.pairs em{font-style:normal;font-size:.95rem}
