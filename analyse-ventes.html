@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse des ventes | Than Thi Viet Thuy</title>
+<meta name="description" content="Quatre pages Power BI qui suivent un distributeur électronique, du chiffre d’affaires jusqu’au magasin, au produit et à la commande.">
+<link rel="alternate" hreflang="fr" href="https://thanvietthuy.github.io/analyse-ventes.html">
+<link rel="alternate" hreflang="en" href="https://thanvietthuy.github.io/en/sales-analytics.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a href="index.html"><b>Than Thi Viet Thuy</b></a>
+  <nav aria-label="Menu principal"><a href="index.html#projects">Projets</a> <a href="index.html#skills">Compétences</a> <a href="a-propos.html">À propos</a> <a href="index.html#contact">Contact</a> <a class="lang" href="en/sales-analytics.html" lang="en" hreflang="en" title="Switch to English">English</a></nav>
+</header>
+<main>
+  <div class="wrap head"><a href="index.html#projects">Retour aux projets</a>
+    <h1>Analyse des ventes</h1><p class="lead">Quatre pages Power BI qui suivent un distributeur électronique, du chiffre d’affaires jusqu’au magasin, au produit et à la commande.</p><div class="actions"><a class="button" href="https://github.com/thanvietthuy/sales-analytics-power-bi">Voir le projet sur GitHub</a></div><p class="note">Le rapport affiché est en anglais.</p></div>
+  <section class="tint"><div class="wrap two"><h2>D’où viennent les données</h2><div><p>C’est un <strong>projet de formation</strong> (cours DA08, DUA Edu). Le jeu de données a été fourni par la formation : 5 000 commandes, de janvier 2025 à juin 2026.</p><p>Le rapport répond à cinq questions. Les ventes et le profit progressent-ils ? Quels magasins et canaux comptent le plus ? Quels produits se vendent le mieux ? Où les commandes sont-elles annulées ? Comment les clients notent-ils le service ?</p></div></div></section>
+  <section><div class="wrap"><h2>Les pages du rapport</h2><div class="pages"><article><div><h3>Vue d’ensemble</h3><p>Ventes, coût des ventes, marge et profit net, comparés au mois et à l’année précédents. Des boutons changent la mesure affichée par région.</p></div><a href="images/01-overview.png"><img class="shot" loading="lazy" src="images/01-overview.png" width="1480" height="832" alt="Capture du rapport : Vue d’ensemble"></a></article>
+<article><div><h3>Ventes</h3><p>Sépare le nombre de commandes de leur valeur, puis compare les magasins et les canaux.</p></div><a href="images/02-sales-analysis.png"><img class="shot" loading="lazy" src="images/02-sales-analysis.png" width="1479" height="833" alt="Capture du rapport : Ventes"></a></article>
+<article><div><h3>Produits</h3><p>Classe les catégories, les marques et les produits, et suit l’évolution du meilleur vendeur.</p></div><a href="images/03-product-analysis.png"><img class="shot" loading="lazy" src="images/03-product-analysis.png" width="1478" height="831" alt="Capture du rapport : Produits"></a></article>
+<article><div><h3>Opérations et service</h3><p>Suit la livraison, les commandes terminées et les notes des clients, par région, magasin et canal.</p></div><a href="images/04-operations-service.png"><img class="shot" loading="lazy" src="images/04-operations-service.png" width="1479" height="833" alt="Capture du rapport : Opérations et service"></a></article></div></div></section>
+  <section class="tint"><div class="wrap"><h2>Ce que montrent les données en mars 2026</h2><div class="scroll"><table class="stack"><thead><tr><th scope="col">Constat</th> <th scope="col">Preuve</th> <th scope="col">Action</th></tr></thead><tbody>
+<tr><th scope="row">Un total stable cache une chute régionale</th> <td>Les ventes reculent de 0,8 %. Le Sud perd 24,8 %, le Centre gagne 21,2 % et le Nord 14,9 %.</td> <td>Chercher ce qui a changé dans le Sud.</td></tr>
+<tr><th scope="row">Moins de commandes, mais plus grosses</th> <td>12,7 % de commandes terminées en moins sur un an, panier moyen en hausse de 14,6 %.</td> <td>Relancer le nombre de commandes.</td></tr>
+<tr><th scope="row">Une marque porte l’activité</th> <td>Apple représente 64,2 % des ventes.</td> <td>Mettre d’autres marques en avant pour réduire le risque.</td></tr>
+<tr><th scope="row">Plus d’une commande sur cinq est annulée</th> <td>Le taux de commandes terminées passe de 81,7 % à 78,2 % en un mois. Tiki (69,2 %) et Q1 Store (69,7 %) sont les plus bas.</td> <td>Noter la raison de chaque annulation, en commençant par eux.</td></tr></tbody></table></div></div></section>
+  <section><div class="wrap two"><div><h2>Le modèle de données</h2><p class="after">Un schéma en étoile : la table des ventes est reliée aux dates, aux clients, aux produits, aux magasins et aux canaux.</p></div><a href="images/05-data-model.png"><img class="shot" loading="lazy" src="images/05-data-model.png" width="694" height="684" alt="Un schéma en étoile : la table des ventes est reliée aux dates, aux clients, aux produits, aux magasins et aux canaux."></a></div></section>
+  <section class="tint"><div class="wrap"><h2>Deux mesures importantes</h2><div class="dax"><div><h3>Seules les commandes terminées comptent</h3><pre>Total Revenue =
+CALCULATE (
+    SUM ( FactSales[SalesAmount] ),
+    FactSales[OrderStatus] = &quot;Completed&quot;
+)</pre></div><div><h3>L’année précédente, pour comparer</h3><pre>Total Revenue PY =
+CALCULATE (
+    [Total Revenue],
+    SAMEPERIODLASTYEAR ( DIM_DATE[Date] )
+)</pre></div></div></div></section>
+  <section><div class="wrap two"><h2>Les limites</h2><ul class="plain"><li>Le profit net est la marge moins la livraison. Les données ne contiennent ni taxes ni autres charges.</li><li>Les données montrent où les résultats changent, pas pourquoi.</li><li>Juin 2026 est incomplet : la dernière commande date du 25 juin.</li></ul></div></section>
+  <section id="contact" class="contact"><div class="wrap two">
+    <div><h2>Me contacter</h2><p class="after">Je cherche une alternance data dès janvier 2027, à Paris et en Île-de-France.</p></div>
+    <dl>
+      <div><dt>E-mail</dt> <dd><a href="mailto:thanvietthuy@gmail.com">thanvietthuy@gmail.com</a></dd></div>
+      <div><dt>LinkedIn</dt> <dd><a href="https://www.linkedin.com/in/thi-viet-thuy-than-785928221/">Thi Viet Thuy Than</a></dd></div>
+      <div><dt>GitHub</dt> <dd><a href="https://github.com/thanvietthuy">thanvietthuy</a></dd></div>
+      <div><dt>Localisation</dt> <dd>Paris, France</dd></div>
+      <div><dt>CV</dt> <dd><a href="files/CV_Than_Thi_Viet_Thuy.pdf">Télécharger mon CV (PDF)</a></dd></div>
+    </dl>
+  </div></section>
+</main>
+<footer class="wrap">© 2026 Than Thi Viet Thuy</footer>
+</body>
+</html>

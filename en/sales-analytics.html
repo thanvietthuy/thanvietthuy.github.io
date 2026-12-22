@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales analytics | Than Thi Viet Thuy</title>
+<meta name="description" content="Four Power BI pages that follow an electronics retailer from revenue down to the individual store, product and order.">
+<link rel="alternate" hreflang="fr" href="https://thanvietthuy.github.io/analyse-ventes.html">
+<link rel="alternate" hreflang="en" href="https://thanvietthuy.github.io/en/sales-analytics.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a href="index.html"><b>Than Thi Viet Thuy</b></a>
+  <nav aria-label="Main"><a href="index.html#projects">Projects</a> <a href="index.html#skills">Skills</a> <a href="about.html">About</a> <a href="index.html#contact">Contact</a> <a class="lang" href="../analyse-ventes.html" lang="fr" hreflang="fr" title="Passer en français">Français</a></nav>
+</header>
+<main>
+  <div class="wrap head"><a href="index.html#projects">Back to projects</a>
+    <h1>Sales analytics</h1><p class="lead">Four Power BI pages that follow an electronics retailer from revenue down to the individual store, product and order.</p><div class="actions"><a class="button" href="https://github.com/thanvietthuy/sales-analytics-power-bi">View the project on GitHub</a></div></div>
+  <section class="tint"><div class="wrap two"><h2>Where the data comes from</h2><div><p>This is a <strong>course project</strong> (DA08, DUA Edu). The dataset was provided for the course: 5,000 orders from January 2025 to June 2026.</p><p>The report answers five questions. Are revenue and profit growing? Which stores and channels matter most? Which products sell best? Where are orders being cancelled? How do customers rate the service?</p></div></div></section>
+  <section><div class="wrap"><h2>Inside the report</h2><div class="pages"><article><div><h3>Overview</h3><p>Revenue, cost of goods sold, gross profit and net profit, compared with last month and last year. Buttons switch the measure shown by region.</p></div><a href="../images/01-overview.png"><img class="shot" loading="lazy" src="../images/01-overview.png" width="1480" height="832" alt="Report screenshot: Overview"></a></article>
+<article><div><h3>Sales</h3><p>Separates order volume from order value, then compares stores and channels.</p></div><a href="../images/02-sales-analysis.png"><img class="shot" loading="lazy" src="../images/02-sales-analysis.png" width="1479" height="833" alt="Report screenshot: Sales"></a></article>
+<article><div><h3>Products</h3><p>Ranks categories, brands and products, and follows changes in the best seller.</p></div><a href="../images/03-product-analysis.png"><img class="shot" loading="lazy" src="../images/03-product-analysis.png" width="1478" height="831" alt="Report screenshot: Products"></a></article>
+<article><div><h3>Operations and service</h3><p>Tracks delivery, completed orders and customer ratings by region, store and channel.</p></div><a href="../images/04-operations-service.png"><img class="shot" loading="lazy" src="../images/04-operations-service.png" width="1479" height="833" alt="Report screenshot: Operations and service"></a></article></div></div></section>
+  <section class="tint"><div class="wrap"><h2>What the data showed in March 2026</h2><div class="scroll"><table class="stack"><thead><tr><th scope="col">Finding</th> <th scope="col">Evidence</th> <th scope="col">Action</th></tr></thead><tbody>
+<tr><th scope="row">A stable total hid a regional drop</th> <td>Revenue slipped 0.8%. South fell 24.8%, while Central rose 21.2% and North 14.9%.</td> <td>Find out what changed in the South.</td></tr>
+<tr><th scope="row">Fewer orders, but larger ones</th> <td>Completed orders were down 12.7% on last year. Average order value was up 14.6%.</td> <td>Rebuild order volume.</td></tr>
+<tr><th scope="row">One brand carries the business</th> <td>Apple brought in 64.2% of revenue.</td> <td>Promote other brands to spread the risk.</td></tr>
+<tr><th scope="row">More than one order in five is cancelled</th> <td>The completion rate fell from 81.7% to 78.2% in a month. Tiki (69.2%) and Q1 Store (69.7%) were lowest.</td> <td>Record the reason for each cancellation, starting there.</td></tr></tbody></table></div></div></section>
+  <section><div class="wrap two"><div><h2>The data model</h2><p class="after">A star schema: the sales table links to dates, customers, products, stores and sales channels.</p></div><a href="../images/05-data-model.png"><img class="shot" loading="lazy" src="../images/05-data-model.png" width="694" height="684" alt="A star schema: the sales table links to dates, customers, products, stores and sales channels."></a></div></section>
+  <section class="tint"><div class="wrap"><h2>Two measures that matter</h2><div class="dax"><div><h3>Only completed orders count</h3><pre>Total Revenue =
+CALCULATE (
+    SUM ( FactSales[SalesAmount] ),
+    FactSales[OrderStatus] = &quot;Completed&quot;
+)</pre></div><div><h3>Last year, for a like-for-like comparison</h3><pre>Total Revenue PY =
+CALCULATE (
+    [Total Revenue],
+    SAMEPERIODLASTYEAR ( DIM_DATE[Date] )
+)</pre></div></div></div></section>
+  <section><div class="wrap two"><h2>Limits</h2><ul class="plain"><li>Net profit is gross profit minus shipping. The data has no taxes or other expenses.</li><li>The data shows where results changed, not why.</li><li>June 2026 is incomplete: the last order is dated June 25.</li></ul></div></section>
+  <section id="contact" class="contact"><div class="wrap two">
+    <div><h2>Contact me</h2><p class="after">I am looking for a data apprenticeship in the Paris area, starting in January 2027.</p></div>
+    <dl>
+      <div><dt>Email</dt> <dd><a href="mailto:thanvietthuy@gmail.com">thanvietthuy@gmail.com</a></dd></div>
+      <div><dt>LinkedIn</dt> <dd><a href="https://www.linkedin.com/in/thi-viet-thuy-than-785928221/">Thi Viet Thuy Than</a></dd></div>
+      <div><dt>GitHub</dt> <dd><a href="https://github.com/thanvietthuy">thanvietthuy</a></dd></div>
+      <div><dt>Location</dt> <dd>Paris, France</dd></div>
+      <div><dt>CV</dt> <dd><a href="../files/CV_Than_Thi_Viet_Thuy.pdf">Download my CV (PDF, in French)</a></dd></div>
+    </dl>
+  </div></section>
+</main>
+<footer class="wrap">© 2026 Than Thi Viet Thuy</footer>
+</body>
+</html>
